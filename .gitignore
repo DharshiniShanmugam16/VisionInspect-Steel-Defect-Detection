@@ -1,0 +1,47 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dataset & Local Database (do not commit large datasets or user inspection logs)
+data/dataset/*
+!data/dataset/.gitkeep
+data/splits.csv
+data/visioninspect.db
+data/inspected_uploads/
+
+# Trained Models (large binary weights)
+models/saved/*.keras
+models/saved/*.h5
+models/saved/*.weights.h5
+!models/saved/.gitkeep
+
+# Generated Results, Reports & Logs
+results/*.json
+results/*.csv
+results/*.png
+!results/README.md
+!results/.gitkeep
+reports/*.pdf
+reports/*.csv
+reports/*.json
+!reports/.gitkeep
+
+# Testing & Archives
+.pytest_cache/
+.coverage
+htmlcov/
+*.zip

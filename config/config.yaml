@@ -1,0 +1,85 @@
+# VisionInspect Configuration
+project:
+  name: "VisionInspect"
+  subtitle: "AI-Powered Industrial Surface Inspection"
+  version: "1.0.0"
+
+dataset:
+  raw_dir: "data/dataset"
+  splits_file: "data/splits.csv"
+  analysis_file: "results/dataset_analysis.json"
+  image_size: [224, 224]
+  num_classes: 6
+  classes:
+    - "Crazing"
+    - "Inclusion"
+    - "Patches"
+    - "Pitted Surface"
+    - "Rolled-in Scale"
+    - "Scratches"
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  random_seed: 42
+  deduplicate_exact: true
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rotation_factor: 0.10
+  zoom_factor: 0.10
+  contrast_factor: 0.10
+
+training:
+  batch_size: 32
+  random_seed: 42
+  cnn:
+    epochs: 25
+    learning_rate: 0.0005
+    early_stopping_patience: 10
+    reduce_lr_patience: 4
+    reduce_lr_factor: 0.5
+    min_lr: 0.00001
+    dropout_rate: 0.25
+    model_path: "models/saved/custom_cnn.keras"
+    history_path: "results/cnn_history.json"
+  resnet50:
+    epochs: 20
+    learning_rate: 0.0005
+    early_stopping_patience: 5
+    reduce_lr_patience: 3
+    reduce_lr_factor: 0.5
+    min_lr: 0.00001
+    dropout_rate: 0.4
+    model_path: "models/saved/resnet50_transfer.keras"
+    history_path: "results/resnet50_history.json"
+  fine_tuning:
+    epochs: 15
+    learning_rate: 0.00001
+    unfreeze_top_layers: 30
+    early_stopping_patience: 5
+    reduce_lr_patience: 2
+    reduce_lr_factor: 0.5
+    min_lr: 0.000001
+    model_path: "models/saved/resnet50_finetuned.keras"
+    history_path: "results/resnet50_finetuned_history.json"
+
+evaluation:
+  results_dir: "results"
+  summary_file: "results/evaluation_summary.json"
+  averaging: "macro"
+
+explainability:
+  gradcam_alpha: 0.45
+  colormap: "JET"
+  cnn_target_layer: "last_conv"
+  resnet_target_layer: "conv5_block3_out"
+
+database:
+  sqlite_path: "data/visioninspect.db"
+  save_uploaded_images: false
+  uploaded_images_dir: "data/inspected_uploads"
+
+reports:
+  output_dir: "reports"

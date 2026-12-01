@@ -1,0 +1,29 @@
+# VisionInspect Dependencies
+# Target Runtime: WSL2 Ubuntu 24.04 LTS ARM64 (aarch64) with Python 3.12
+# (Also compatible with Linux x86_64/aarch64 and standard Windows x64 without WDAC blocks.)
+#
+# Why not native Windows ARM64?
+#   Official TensorFlow PyPI wheels do not support win_arm64.
+# Why not Windows x64 emulation when Smart App Control / WDAC is active?
+#   Windows Application Control blocks unsigned .pyd C-extensions (e.g., pandas/sklearn/matplotlib)
+#   on both Windows ARM64 and emulated x64 Python environments.
+#   WSL2 Ubuntu ARM64 runs Linux aarch64 wheels natively inside the Linux VM without
+#   weakening Windows security policies.
+
+# Deep Learning & Computer Vision
+tensorflow>=2.18.0,<2.20.0
+opencv-python-headless>=4.9.0,<5.0.0
+pillow>=10.2.0,<12.0.0
+
+# Numerical, Data & Evaluation (NumPy <2.2.0 required by TensorFlow 2.18-2.19)
+numpy>=1.26.4,<2.2.0
+pandas>=2.2.0,<3.0.0
+scikit-learn>=1.5.0,<2.0.0
+matplotlib>=3.8.0,<4.0.0
+
+# Configuration & Web Interface
+PyYAML>=6.0.1,<7.0.0
+streamlit>=1.36.0,<2.0.0
+
+# Testing
+pytest>=8.0.0,<9.0.0
